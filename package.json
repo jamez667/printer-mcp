@@ -1,0 +1,23 @@
+{
+  "name": "printer-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Klipper/Moonraker 3D printers: watch, camera, slice with OrcaSlicer (incl. manual-swap multi-colour), upload and print behind confirm gates",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "printer-mcp": "src/mcp.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./src/pi-extension.ts"
+    ]
+  },
+  "scripts": {
+    "mcp": "node src/mcp.ts",
+    "http": "node src/mcp.ts --http",
+    "test": "node --test test/*.test.ts"
+  },
+  "license": "MIT"
+}

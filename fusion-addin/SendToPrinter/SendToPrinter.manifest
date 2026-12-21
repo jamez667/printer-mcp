@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "18fe5737-304f-4ec2-8eb1-4b74bb61648a",
+  "author": "printer-mcp",
+  "description": {
+    "": "Export the design or selection as 3MF into the printer-mcp inbox"
+  },
+  "version": "0.1.0",
+  "runOnStartup": true,
+  "supportedOS": "windows",
+  "editEnabled": true
+}
