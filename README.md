@@ -53,6 +53,24 @@ For CAD, pair it with [fusion-mcp](https://github.com/jamez667/fusion-mcp) (Auto
 
 `AGENT_RUNBOOK.md` is the author's step-by-step guide for a less capable agent driving a Voron. It's an example to adapt to your printer.
 
+### Linux
+
+Tested on Ubuntu 24.04 with OrcaSlicer 2.5.4. Slicing works without a display.
+
+1. Download the OrcaSlicer AppImage. Without FUSE 2, unpack it with `./OrcaSlicer*.AppImage --appimage-extract`, move `squashfs-root` somewhere permanent and use its `AppRun` as `orca.exe`.
+2. Install the libraries it needs: `sudo apt install libwebkit2gtk-4.1-0 libgstreamer-plugins-base1.0-0 libsecret-1-0`
+3. Set `orca.data_dir` to `/home/<you>/.config/OrcaSlicer`. Use absolute paths in `config.json`; `~` is not expanded.
+4. If Orca's GUI has never run, the data dir is empty and slicing fails with "can not resolve preset". Link both folders:
+
+   ```bash
+   mkdir -p ~/.config/OrcaSlicer
+   ln -s <unpacked AppImage>/resources/profiles ~/.config/OrcaSlicer/system
+   ln -s <folder containing default/> ~/.config/OrcaSlicer/user
+   ```
+
+   `user` must lead to the same presets as `orca.presets_dir` (`presets_dir` is its `default/` folder). Presets saved in Orca are then written there.
+5. In Pi, the server can also be added over MCP: `pi mcp add printer --exposure direct -- node <path-to>/printer-mcp/src/mcp.ts`. Use this or the extension, not both.
+
 ## Camera
 
 `printer_camera_snapshot` returns the webcam image to vision-capable agents. In HTTP mode the server saves one frame per layer to `<inbox>/frames/<job>/`. `printer_camera_frames` returns the last few, for spotting stringing or spaghetti over time. `printer_timelapse_render` needs ffmpeg.
