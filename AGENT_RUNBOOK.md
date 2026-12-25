@@ -23,7 +23,7 @@ Never guess about anything that heats, moves or prints.
 5. If anything looks wrong during a print (spaghetti, part knocked loose, blob on the nozzle, smoke, odd noise reported):
    call `printer_pause` immediately, then tell the user. Pausing is always allowed.
 6. `printer_emergency_stop` only for danger (fire, crash, grinding). It needs a restart afterwards.
-7. Do not edit files in `voron-300-toolchanger/` (Klipper config, Orca presets). Ask the user to get the main agent for that.
+7. Do not edit files in `voron-300-ultra/` (Klipper config, Orca presets). Ask the user to get the main agent for that.
 8. Do not invent numbers. If you do not know a temperature, size or setting, ask.
 
 ## 2. Tools you have (printer MCP)
@@ -126,7 +126,7 @@ or render meshes, and do not install packages for it. Orca already knows overhan
     --load-filaments "<presets>\filament\base\Voron Generic ABS @Voron 300mm 0.6 nozzle.json"
     --outputdir <scratch dir> <model1.stl> <model2.stl>
   ```
-  `<presets>` = `voron-300-toolchanger\orca-user\default`. To change a setting, copy the process JSON to a scratch
+  `<presets>` = `voron-300-ultra\orca-user\default`. To change a setting, copy the process JSON to a scratch
   folder (never edit the repo copy). Add `"type": "process", "name": "<anything>", "from": "User",` at the top of the
   copy, or Orca fails with "Preset type could not be resolved". Copy the resulting `plate_1.gcode` into
   `inbox\sliced\` with a clear name, then continue at step 4 of section 5.
