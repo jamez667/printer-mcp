@@ -1,5 +1,7 @@
 # printer-mcp
 
+[![Listed on HardwareMCP](https://hardwaremcp.khanex.ai/badge.svg)](https://hardwaremcp.khanex.ai/servers/jamez667-printer-mcp/)
+
 An MCP server that lets an AI agent run a **Klipper/Moonraker** 3D printer. It can watch prints, look through the
 camera, slice with **OrcaSlicer** (including multi-colour with manual filament swaps), upload and print.
 Anything that heats, moves or prints is behind a confirm gate.
